@@ -12,9 +12,9 @@
 // This file is identical in every repository that installs the ontology kit; do not edit it
 // locally. Repository-specific values live in ontology.config.json.
 
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 import { loadConfig } from "./ontology-config.mjs";
 import { createModelAuth, authorizedFetch } from "./llm-auth.mjs";
@@ -521,9 +521,10 @@ async function upsertComment(body, { createWhenEmpty }) {
   }
 }
 
-// pathToFileURL, not `new URL(`file://${process.argv[1]}`)`: the latter percent-encodes the path
-// (breaking on spaces/`#`) and additionally mishandles Windows paths (backslashes, drive letters).
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+let isEntryPoint = false;
+try { isEntryPoint = Boolean(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); }
+catch { /* An unresolvable argument cannot name this module. */ }
+if (isEntryPoint) {
   main().catch((error) => {
     console.error(`error: ${error instanceof Error ? error.message : error}`);
     process.exit(1);

@@ -305,7 +305,10 @@ export function formatIndexResponse(value) {
   return lines.join("\n");
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+let isEntryPoint = false;
+try { isEntryPoint = Boolean(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); }
+catch { /* An unresolvable argument cannot name this module. */ }
+if (isEntryPoint) {
   const argv = process.argv.slice(2);
   const { value, exitCode } = await runIndexCommand(argv);
   const output = argv.includes("--json") ? JSON.stringify(value) : formatIndexResponse(value);

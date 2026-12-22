@@ -17,9 +17,9 @@
 // Run: node scripts/check-ontology-terms.mjs [--also <path>...]
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 import { loadConfig } from "./ontology-config.mjs";
 
@@ -416,7 +416,10 @@ const HELP =
 // Exit codes: 0 clean, 1 violations found, 2 the check could not run (config or parse failure).
 // A build red for "the config is broken" is a different problem from one red for "the prose is
 // wrong", and conflating them wastes the reader's time.
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+let isEntryPoint = false;
+try { isEntryPoint = Boolean(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); }
+catch { /* An unresolvable argument cannot name this module. */ }
+if (isEntryPoint) {
   const argv = process.argv.slice(2);
   if (argv.includes("--help") || argv.includes("-h")) {
     console.log(HELP);

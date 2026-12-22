@@ -1,6 +1,6 @@
 // Trusted default-branch entry point for the opt-in graph naming review: GraphNamingWorker and GraphNamingSettlementHandler.
-import { appendFileSync, readFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { appendFileSync, readFileSync, realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { loadConfig } from "./ontology-config.mjs";
 import { createGitHubClient, resolvePulls, isEligiblePull } from "./semantic-review-github.mjs";
 import { createModelAuth, AuthConfigError } from "./llm-auth.mjs";
@@ -178,6 +178,9 @@ async function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+let isEntryPoint = false;
+try { isEntryPoint = Boolean(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); }
+catch { /* An unresolvable argument cannot name this module. */ }
+if (isEntryPoint) {
   main().catch((error) => { console.error(`graph naming worker failed: ${error.message}`); process.exitCode = 1; });
 }

@@ -10,9 +10,9 @@
 //   node scripts/build-ontology.mjs --check    report staleness without writing (what CI runs)
 //   node scripts/build-ontology.mjs --help
 
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 import { loadConfig } from "./ontology-config.mjs";
 import {
@@ -88,7 +88,10 @@ const HELP =
   "              CI runs.\n" +
   "  --help      Print this message and exit 0.\n";
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+let isEntryPoint = false;
+try { isEntryPoint = Boolean(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); }
+catch { /* An unresolvable argument cannot name this module. */ }
+if (isEntryPoint) {
   const argv = process.argv.slice(2);
   try {
     const options = parseCliArgs(argv);
