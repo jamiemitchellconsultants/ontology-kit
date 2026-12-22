@@ -258,9 +258,9 @@
       <div class="steps">
         <div>
           <h3>Install into a repository</h3>
-          <p>From a checkout of the kit, preview the file plan, then install:</p>
-<pre><code>node bin/install-ontology.mjs --target /path/to/repo --dry-run
-node bin/install-ontology.mjs --target /path/to/repo</code></pre>
+          <p>Preview the file plan, then install. You need Node 18 or later and git:</p>
+<pre><code>npx github:jamiemitchellconsultants/ontology-kit --target /path/to/repo --dry-run
+npx github:jamiemitchellconsultants/ontology-kit --target /path/to/repo</code></pre>
           <p class="note">Upgrade later with <code>--force</code>. It replaces the kit’s scripts and workflows and never touches your ontology or allowlist.</p>
         </div>
         <div>

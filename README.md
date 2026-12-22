@@ -18,9 +18,13 @@ person who gave you the prompt.
 ## Install into a repository
 
 ```bash
-node bin/install-ontology.mjs --target /path/to/repo --dry-run
-node bin/install-ontology.mjs --target /path/to/repo
+npx github:jamiemitchellconsultants/ontology-kit --target /path/to/repo --dry-run
+npx github:jamiemitchellconsultants/ontology-kit --target /path/to/repo
 ```
+
+`npx` fetches the kit from GitHub and runs its installer, so it needs Node 18 or later and git. To
+pin a release, add its tag, as in `github:jamiemitchellconsultants/ontology-kit#v0.2.0`. From a
+checkout of the kit, `node bin/install-ontology.mjs` takes the same options.
 
 | Option | Effect |
 |---|---|

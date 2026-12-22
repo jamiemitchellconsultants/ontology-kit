@@ -25,8 +25,10 @@ Confirm two things with the user, because both are hard to reverse quietly:
 ## Step 1 — Install the mechanism
 
 ```bash
-node <kit>/bin/install-ontology.mjs --target <repo> --dry-run
+npx github:jamiemitchellconsultants/ontology-kit --target <repo> --dry-run
 ```
+
+From a checkout of the kit, `node <kit>/bin/install-ontology.mjs` takes the same options.
 
 Show the plan, then run it for real without `--dry-run`. Add `--with-drift-review` or
 `--with-enum-tests <language>` only if the user asked for them.

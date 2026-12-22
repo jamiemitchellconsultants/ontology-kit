@@ -16,7 +16,7 @@
 //   node bin/install-ontology.mjs --help
 
 import { execFileSync } from "node:child_process";
-import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -528,9 +528,20 @@ export function parseCliArgs(argv) {
   return options;
 }
 
-// pathToFileURL, not `new URL(`file://${process.argv[1]}`)`: the latter percent-encodes the path
-// (breaking on spaces/`#`) and additionally mishandles Windows paths (backslashes, drive letters).
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+/**
+ * Whether this file is the program Node was asked to run. npm and npx run it through a link in
+ * node_modules/.bin, while import.meta.url names the real file, so the comparison resolves links.
+ * pathToFileURL, not `new URL(`file://${process.argv[1]}`)`: the latter percent-encodes the path
+ * (breaking on spaces/`#`) and additionally mishandles Windows paths (backslashes, drive letters).
+ */
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  let path;
+  try { path = realpathSync(process.argv[1]); } catch { return false; }
+  return import.meta.url === pathToFileURL(path).href;
+}
+
+if (isMainModule()) {
   try {
     const options = parseCliArgs(process.argv.slice(2));
     if (options.help) {

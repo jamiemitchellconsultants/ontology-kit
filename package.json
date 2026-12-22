@@ -5,7 +5,24 @@
   "type": "module",
   "description": "Installs a self-contained domain-ontology discipline into any git repository.",
   "license": "MIT",
-  "engines": { "node": ">=18" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jamiemitchellconsultants/ontology-kit.git"
+  },
+  "homepage": "https://jamiemitchellconsultants.github.io/ontology-kit/",
+  "bin": {
+    "ontology-kit": "bin/install-ontology.mjs"
+  },
+  "files": [
+    "bin/",
+    "templates/",
+    "skills/ontology-setup/",
+    "docs/how-it-works.md",
+    "docs/ai-agent-install.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node --test"
   }

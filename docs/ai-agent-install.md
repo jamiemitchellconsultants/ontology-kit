@@ -17,9 +17,11 @@ reasonable default to fall back to.
 ## 2. Install the mechanism
 
 ```bash
-node bin/install-ontology.mjs --target <target-repo> --dry-run
-node bin/install-ontology.mjs --target <target-repo>
+npx github:jamiemitchellconsultants/ontology-kit --target <target-repo> --dry-run
+npx github:jamiemitchellconsultants/ontology-kit --target <target-repo>
 ```
+
+From a checkout of the kit, `node bin/install-ontology.mjs` takes the same options.
 
 Add `--with-drift-review` only if the target repository already has a reachable OpenAI-compatible
 model endpoint configured (see `docs/ontology-drift-review.md` after installing) — otherwise
