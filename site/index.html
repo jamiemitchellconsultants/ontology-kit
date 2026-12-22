@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontology kit</title>
+<meta name="description" content="Install a canonical domain vocabulary, an agent protocol and a deterministic CI check that fails the build when prose drifts from the vocabulary.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --ink: #1c1d1f;
+    --muted: #5b5f66;
+    --line: #e3e0d8;
+    --accent: #1f5f8b;
+    --accent-ink: #ffffff;
+    --accent-soft: #e6eff5;
+    --code-bg: #f2f0ea;
+    --warm: #8a5a1e;
+    --warm-soft: #f6ecdd;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141518;
+      --surface: #1b1d21;
+      --ink: #e9e7e2;
+      --muted: #a2a6ad;
+      --line: #2e3137;
+      --accent: #7fb6dd;
+      --accent-ink: #0f1a22;
+      --accent-soft: #1c2a35;
+      --code-bg: #202328;
+      --warm: #e0b277;
+      --warm-soft: #2b241b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-weight: 650; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  nav.links { display: flex; gap: 22px; font-size: 15px; }
+  nav.links a { color: var(--muted); text-decoration: none; }
+  nav.links a:hover { color: var(--ink); }
+
+  .hero { padding: 88px 0 64px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+  h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600; font-size: clamp(38px, 6vw, 60px); line-height: 1.08;
+    letter-spacing: -0.02em; margin: 0 0 22px; max-width: 16ch;
+  }
+  .lede { font-size: 20px; color: var(--muted); max-width: 60ch; margin: 0 0 34px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600; font-size: 32px; letter-spacing: -0.01em; line-height: 1.2; margin: 0 0 14px;
+  }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  .intro { color: var(--muted); max-width: 64ch; margin: 0 0 32px; }
+  p { margin: 0 0 14px; }
+
+  .problem { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .callout {
+    background: var(--warm-soft); border-left: 3px solid var(--warm); padding: 18px 20px; border-radius: 0 8px 8px 0;
+  }
+  .callout p:last-child { margin: 0; }
+
+  figure.flow { margin: 0; }
+  figure.flow svg { width: 100%; height: auto; display: block; }
+  figure.flow figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .flow .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .flow .box.key { fill: var(--accent-soft); stroke: var(--accent); }
+  .flow .t { fill: var(--ink); font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .flow .s { fill: var(--muted); font: 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .flow .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .flow .head { fill: var(--muted); }
+  .flow .gate { fill: var(--warm); font: 600 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; letter-spacing: 0.03em; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px 22px 18px; }
+  .card p { color: var(--muted); font-size: 15.5px; margin: 0; }
+  .card .tag { display: inline-block; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; margin-top: 12px; }
+
+  ol.rules { list-style: none; padding: 0; margin: 0; counter-reset: r; display: grid; gap: 18px; }
+  ol.rules li { counter-increment: r; display: grid; grid-template-columns: 40px 1fr; gap: 6px 14px; }
+  ol.rules li::before {
+    content: counter(r); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 650; font-size: 14px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  ol.rules li p { margin: 0; color: var(--muted); }
+
+  pre {
+    background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px 18px; overflow-x: auto; font-size: 14px; line-height: 1.55; margin: 0 0 18px;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  p code, li code, td code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .steps h3 { margin-bottom: 10px; }
+  .note { font-size: 15px; color: var(--muted); }
+
+  table.say { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  table.say th, table.say td { text-align: left; vertical-align: top; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); }
+  table.say th { font-weight: 600; width: 38%; }
+  table.say td { color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 56px; font-size: 14px; color: var(--muted); }
+  footer p { max-width: 72ch; }
+  .wrap.hero { padding-left: 24px; padding-right: 24px; }
+  .steps > div, .problem > div, .grid > div { min-width: 0; }
+  .family { font-size: 14px; color: var(--muted); }
+  .family a { white-space: nowrap; }
+
+  @media (max-width: 760px) {
+    nav.links { display: none; }
+    .hero { padding: 56px 0 44px; }
+    .problem, .steps, .grid { grid-template-columns: 1fr; }
+    section { padding: 44px 0; }
+  }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Ontology kit</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#what">What you get</a>
+      <a href="#start">Get started</a>
+      <a href="https://github.com/jamiemitchellconsultants/ontology-kit">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">Installer for any git repository</p>
+    <h1>Keep code, specs and agents speaking one vocabulary</h1>
+    <p class="lede">The ontology kit installs a canonical domain vocabulary, a protocol that tells coding agents to use it, and a deterministic CI check that fails the build when prose drifts from it. Installing copies files: there is no server, registry or runtime link.</p>
+    <div class="actions">
+      <a class="btn primary" href="#start">Install it</a>
+      <a class="btn" href="https://github.com/jamiemitchellconsultants/ontology-kit#readme">Read the README</a>
+      <a class="btn" href="https://github.com/jamiemitchellconsultants/ontology-kit/blob/main/docs/how-it-works.md">How it works in detail</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap problem">
+      <div>
+        <h2>The problem</h2>
+        <p>Every project grows its own words for things. One document says <em>booking</em>, another <em>reservation</em>, the code says <em>Order</em>, and a coding agent, asked to add a feature, invents a fourth name. Each choice is reasonable on its own, and together they make the system harder to read and to change.</p>
+        <p>Agents make this worse, quickly. They write fluent prose that sounds right, and nobody notices a new synonym until it is in the specification, the plan and the code.</p>
+      </div>
+      <div class="callout">
+        <p><strong>The approach.</strong> Write the vocabulary down once, in Turtle, and generate a readable Markdown view from it. Tell agents to read it before they write. Then check every pull request: a backticked domain term that is not in the ontology fails the build.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="intro">The source is <code>docs/ontology.ttl</code>. A build script generates <code>docs/ontology.md</code> from it, and two checks run on every pull request.</p>
+      <figure class="flow">
+        <svg viewBox="0 0 940 220" role="img" aria-labelledby="flow-title flow-desc">
+          <title id="flow-title">Ontology check flow</title>
+          <desc id="flow-desc">The Turtle ontology generates the Markdown ontology. Agents read the Markdown before writing. On every pull request, the build check confirms the Markdown is current and the term check fails on undefined terms.</desc>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="head" d="M0,0 L10,5 L0,10 z"/>
+            </marker>
+          </defs>
+          <rect class="box key" x="10" y="60" width="190" height="100" rx="8"/>
+          <text class="t" x="26" y="88">ontology.ttl</text>
+          <text class="s" x="26" y="110">entities, value objects,</text>
+          <text class="s" x="26" y="127">events, enums,</text>
+          <text class="s" x="26" y="144">invariants</text>
+
+          <rect class="box" x="250" y="60" width="190" height="100" rx="8"/>
+          <text class="t" x="266" y="88">ontology.md</text>
+          <text class="s" x="266" y="110">generated, never</text>
+          <text class="s" x="266" y="127">edited by hand</text>
+
+          <rect class="box" x="490" y="60" width="190" height="100" rx="8"/>
+          <text class="t" x="506" y="88">Agents and authors</text>
+          <text class="s" x="506" y="110">read it before writing</text>
+          <text class="s" x="506" y="127">code, specs and plans</text>
+
+          <rect class="box key" x="730" y="60" width="200" height="100" rx="8"/>
+          <text class="t" x="746" y="88">ontology-lint</text>
+          <text class="s" x="746" y="110">Markdown is current</text>
+          <text class="s" x="746" y="127">no undefined terms</text>
+          <text class="gate" x="746" y="149">FAILS THE BUILD</text>
+
+          <path class="arrow" d="M200,110 L250,110" marker-end="url(#ah)"/>
+          <path class="arrow" d="M440,110 L490,110" marker-end="url(#ah)"/>
+          <path class="arrow" d="M680,110 L730,110" marker-end="url(#ah)"/>
+        </svg>
+        <figcaption>When the check flags a term there are three answers: use the canonical name, add the concept to the ontology first, or, only for a framework or config name, allowlist it with a written reason.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>What you get</h2>
+      <p class="intro">A core install is a handful of scripts, a config file, the ontology document and one workflow. Everything else is opt-in.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Core vocabulary check</h3>
+          <p>The ontology, its generator, the deterministic term check and the CI workflow, plus an “Ontology protocol” section spliced into your agent instructions.</p>
+          <span class="tag">Node.js · no dependencies</span>
+        </div>
+        <div class="card">
+          <h3>Semantic review</h3>
+          <p>An advisory drift reviewer, and a separate blocking reviewer pilot that runs from trusted default-branch code and can hold a merge on a real finding.</p>
+          <span class="tag">Optional · model-assisted</span>
+        </div>
+        <div class="card">
+          <h3>Semantic repository index</h3>
+          <p>Search approved code, tests and docs from a git commit, and share a snapshot through a GitHub Release. Results are leads, not evidence.</p>
+          <span class="tag">Optional</span>
+        </div>
+        <div class="card">
+          <h3>Source knowledge graph</h3>
+          <p>Record repository facts with their evidence at a git revision, render them to Markdown, and look up which code implements a term, offline.</p>
+          <span class="tag">Optional</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <h2>Get started</h2>
+      <div class="steps">
+        <div>
+          <h3>Install into a repository</h3>
+          <p>From a checkout of the kit, preview the file plan, then install:</p>
+<pre><code>node bin/install-ontology.mjs --target /path/to/repo --dry-run
+node bin/install-ontology.mjs --target /path/to/repo</code></pre>
+          <p class="note">Upgrade later with <code>--force</code>. It replaces the kit’s scripts and workflows and never touches your ontology or allowlist.</p>
+        </div>
+        <div>
+          <h3>Then seed it</h3>
+          <p>The installer writes the mechanism, not the content. The <a href="https://github.com/jamiemitchellconsultants/ontology-kit/blob/main/skills/ontology-setup/SKILL.md"><code>ontology-setup</code> skill</a> reads your repository, catalogues what it already calls things, and works through the first check run with you.</p>
+          <p class="note">Optional parts are flags on the same installer: <code>--with-semantic-review</code>, <code>--with-semantic-index</code>, <code>--with-source-graph</code> and <code>--with-enum-tests</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Or ask a coding agent</h2>
+      <p class="intro">The <a href="https://github.com/jamiemitchellconsultants/ontology-kit/blob/main/docs/ai-agent-install.md">agent install guide</a> covers the install and seeding end to end, with as little back-and-forth as possible.</p>
+      <table class="say">
+        <tbody>
+          <tr><th>“Add the ontology kit to this repo”</th><td>The agent installs the core, seeds the ontology from what the repository already says, and triages the first check run.</td></tr>
+          <tr><th>“Upgrade the ontology kit”</th><td>The agent re-runs the installer with <code>--force</code>, leaving your ontology and allowlist as they are.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="family">Part of the Pencils Down toolset: <a href="https://jamiemitchellconsultants.github.io/pencils-down/">Pencils Down</a> · <strong>Ontology kit</strong> · <a href="https://jamiemitchellconsultants.github.io/Narrative/">Project Narrative</a> · <a href="https://jamiemitchellconsultants.github.io/division-ontology/">Division ontology</a> · <a href="https://jamiemitchellconsultants.github.io/architecture-catalog-template/">Architecture catalog</a> · <a href="https://jamiemitchellconsultants.github.io/confluence-ontology-import/">Confluence ontology import</a></p>
+    <p>MIT licensed. · <a href="https://github.com/jamiemitchellconsultants/ontology-kit">GitHub repository</a> · <a href="https://github.com/jamiemitchellconsultants/ontology-kit/blob/main/docs/how-it-works.md">How it works</a> · <a href="https://github.com/jamiemitchellconsultants/ontology-kit/issues">Issues</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
