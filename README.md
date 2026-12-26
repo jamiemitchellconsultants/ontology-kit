@@ -23,7 +23,7 @@ npx github:jamiemitchellconsultants/ontology-kit --target /path/to/repo
 ```
 
 `npx` fetches the kit from GitHub and runs its installer, so it needs Node 18 or later and git. To
-pin a release, add its tag, as in `github:jamiemitchellconsultants/ontology-kit#v0.2.0`. From a
+pin a release, add its tag, as in `github:jamiemitchellconsultants/ontology-kit#v0.1.1`. From a
 checkout of the kit, `node bin/install-ontology.mjs` takes the same options.
 
 | Option | Effect |
