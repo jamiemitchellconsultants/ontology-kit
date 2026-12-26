@@ -17,8 +17,8 @@ reasonable default to fall back to.
 ## 2. Install the mechanism
 
 ```bash
-npx github:jamiemitchellconsultants/ontology-kit --target <target-repo> --dry-run
-npx github:jamiemitchellconsultants/ontology-kit --target <target-repo>
+npx repo-ontology-kit --target <target-repo> --dry-run
+npx repo-ontology-kit --target <target-repo>
 ```
 
 From a checkout of the kit, `node bin/install-ontology.mjs` takes the same options.

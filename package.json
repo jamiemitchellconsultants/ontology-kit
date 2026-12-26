@@ -1,7 +1,6 @@
 {
-  "name": "ontology-kit",
-  "version": "0.1.1",
-  "private": true,
+  "name": "repo-ontology-kit",
+  "version": "0.2.0",
   "type": "module",
   "description": "Installs a self-contained domain-ontology discipline into any git repository.",
   "license": "MIT",
@@ -11,7 +10,7 @@
   },
   "homepage": "https://jamiemitchellconsultants.github.io/ontology-kit/",
   "bin": {
-    "ontology-kit": "bin/install-ontology.mjs"
+    "repo-ontology-kit": "bin/install-ontology.mjs"
   },
   "files": [
     "bin/",

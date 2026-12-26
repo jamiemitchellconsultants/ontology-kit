@@ -25,7 +25,7 @@ Confirm two things with the user, because both are hard to reverse quietly:
 ## Step 1 — Install the mechanism
 
 ```bash
-npx github:jamiemitchellconsultants/ontology-kit --target <repo> --dry-run
+npx repo-ontology-kit --target <repo> --dry-run
 ```
 
 From a checkout of the kit, `node <kit>/bin/install-ontology.mjs` takes the same options.
