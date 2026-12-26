@@ -86,7 +86,7 @@ chunks are reviewed one after another. The semantic request sets no output cap o
 
 ## Ontology projection
 
-Each request carries an `OntologyProjection` for the piece of the file the model reviews. Set its `ProjectionMode` with `semanticReview.projection` in the default branch's `ontology.config.json`.
+Each request carries a selection of the ontology, called the projection, for the piece of the file the model reviews. Choose how it is built with `semanticReview.projection` in the default branch's `ontology.config.json`.
 
 | Value | What each request carries |
 |---|---|

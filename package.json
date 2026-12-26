@@ -1,6 +1,6 @@
 {
   "name": "repo-ontology-kit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Installs a self-contained domain-ontology discipline into any git repository.",
   "license": "MIT",

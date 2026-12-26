@@ -1,9 +1,9 @@
-# Runs the kit's own test suite on the Node versions adopters use. Needs no secrets or network.
+# Runs the kit's own test suite on Node 24, the version the shipped workflows pin. Needs no secrets or network.
 #
 # Two views of the same tests, because adopters see the second one: `npm test` runs everything from
 # the repository root, while the consumer step runs one shipped test file alone from the shipped
 # scripts directory, the way an adopting repository's `deterministic-preparation` job does.
-# Add `test (20)`, `test (22)` and `test (24)` to branch protection once this has run on main.
+# Add `test` to branch protection once this has run on main.
 
 name: test
 
@@ -17,17 +17,12 @@ permissions:
 
 jobs:
   test:
-    name: test (${{ matrix.node }})
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [20, 22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 24
       - run: npm test
       - name: Shipped reviewer tests, run alone as an adopter runs them
         working-directory: templates/scripts
